@@ -126,6 +126,18 @@
   .p-link { font-family: var(--mono); font-size: 11px; color: var(--fg-dim); letter-spacing: 0.08em; text-transform: uppercase; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; transition: color 0.2s; }
   .project:hover .p-link { color: var(--accent); }
 
+  .featured { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0; border: 1px solid var(--line-strong); background: var(--bg-2); margin-bottom: 40px; overflow: hidden; transition: border-color 0.3s; }
+  .featured:hover { border-color: var(--accent); }
+  .featured .f-body { padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+  .featured .f-tag { font-family: var(--mono); font-size: 10px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+  .featured h3 { font-family: var(--serif); font-size: 32px; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
+  .featured p { color: var(--fg-dim); font-size: 14px; line-height: 1.6; }
+  .featured .p-metrics { margin-bottom: 0; }
+  .featured .f-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+  .featured .f-shot { display: flex; align-items: center; padding: 28px; background: var(--bg-3); border-left: 1px solid var(--line); }
+  .featured .f-shot img { width: 100%; height: auto; display: block; border: 1px solid var(--line-strong); box-shadow: 0 20px 50px rgba(0,0,0,0.45); transition: transform 0.35s; }
+  .featured:hover .f-shot img { transform: scale(1.015); }
+  @media (max-width: 900px) { .featured { grid-template-columns: 1fr; } .featured .f-shot { border-left: 0; border-top: 1px solid var(--line); order: -1; } }
   .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
   .stack-col h4 { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
   .stack-col ul { list-style: none; }
@@ -239,6 +251,7 @@
     <div class="hero-ctas">
       <button class="btn primary" id="heroTldr">Recruiter TL;DR →</button>
       <a class="btn" href="#projects" data-nav>View 12 Projects</a>
+      <a class="btn" href="https://omkarpallerla.github.io/powerbi-portfolio/" target="_blank" rel="noopener">Power BI Portfolio ↗</a>
       <a class="btn" href="Omkar_Pallerla_Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
       <a class="btn" href="https://www.linkedin.com/in/omkar-pallerla" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn" href="mailto:omkar.m.pallerla@gmail.com">Email</a>
@@ -331,6 +344,20 @@
 
 <section class="sec" id="projects">
   <div class="sec-head"><div class="sec-tag">// 03 — projects</div><h2>Work that <em>ships.</em></h2><p class="sec-sub">Twelve projects across BI &amp; Analytics, Machine Learning, and Data Engineering. All on GitHub with code and documentation; where a project runs on simulated data, the repo README and a tag on the card say so.</p></div>
+  <article class="featured" id="powerbi">
+    <div class="f-body">
+      <div class="f-tag"><span class="live-dot"></span>Featured · Power BI portfolio</div>
+      <h3>Six Power BI reports on real public data, plus a dashboard you can click</h3>
+      <p>It opens with an airline operations dashboard built on 1.8M US flights. Filter by month, airline or airport and every KPI, chart and the airport scorecard update. Below it are reports on road safety, West Valley housing growth, retail sales, hospital quality and CO&#8322; emissions, each with screenshots, findings, DAX and the .pbip files.</p>
+      <div class="p-metrics"><div><b>6</b><span>Power BI reports</span></div><div><b>1.8M</b><span>Flights, live demo</span></div><div><b>200+</b><span>DAX measures</span></div></div>
+      <div class="p-tags"><span>Power BI</span><span>DAX</span><span>Star schema</span><span>PBIP + Git</span><span>Python</span><span>Real public data</span></div>
+      <div class="f-links">
+        <a class="btn primary" href="https://omkarpallerla.github.io/powerbi-portfolio/" target="_blank" rel="noopener">Open the Power BI portfolio ↗</a>
+        <a class="btn" href="https://github.com/omkarpallerla/powerbi-portfolio" target="_blank" rel="noopener">Report files on GitHub ↗</a>
+      </div>
+    </div>
+    <a class="f-shot" href="https://omkarpallerla.github.io/powerbi-portfolio/#live" target="_blank" rel="noopener" aria-label="Open the live operations dashboard"><img src="https://omkarpallerla.github.io/powerbi-portfolio/assets/ops_1.png" alt="Airline operations Power BI report: on-time KPIs, daily trend, airline ranking, departure hour and delay causes" loading="lazy" width="1166" height="656"></a>
+  </article>
   <div class="filter-bar" id="filterBar">
     <button class="filter active" data-filter="all">All · 12</button>
     <button class="filter" data-filter="bi">BI &amp; Analytics</button>
